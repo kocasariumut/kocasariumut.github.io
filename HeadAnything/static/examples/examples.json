@@ -1,0 +1,767 @@
+[
+ {
+  "id": "ex1",
+  "source": "VFHQ in-the-wild video clip sD5dLe (teaser; sampling seed 45) [teaser_vf_sD5dLe_s45]",
+  "dataset": "VFHQ (in-the-wild video)",
+  "identity_tag": "teaser_vf_sD5dLe_s45",
+  "deck_video": "teaser_vf_sD5dLe_s45_17s_sq",
+  "frames": [
+   {
+    "img": "ex1/img0.jpg",
+    "mesh": "ex1/mesh0.bin",
+    "n_vertices": 214655,
+    "n_faces": 629867,
+    "original_n_faces": 14083739,
+    "bytes": 3127738,
+    "frame_index": 0,
+    "original_n_faces_prediction_layer": 7388833,
+    "normalization": {
+     "note": "p_web = (p_camera @ M - center) / scale (row vectors; camera = OpenCV input camera, metres)",
+     "M": [
+      [
+       0.99468845,
+       0.0034012,
+       -0.10287527
+      ],
+      [
+       0.01742562,
+       -0.99059181,
+       0.13573585
+      ],
+      [
+       -0.10144573,
+       -0.13680755,
+       -0.9853895
+      ]
+     ],
+     "center": [
+      -0.10189003,
+      -0.14913262,
+      -1.01709616
+     ],
+     "scale": 0.28871737
+    }
+   },
+   {
+    "img": "ex1/img1.jpg",
+    "mesh": "ex1/mesh1.bin",
+    "n_vertices": 207425,
+    "n_faces": 629861,
+    "original_n_faces": 14116376,
+    "bytes": 3052394,
+    "frame_index": 2,
+    "original_n_faces_prediction_layer": 7372867,
+    "normalization": {
+     "note": "p_web = (p_camera @ M - center) / scale (row vectors; camera = OpenCV input camera, metres)",
+     "M": [
+      [
+       0.9977642,
+       0.0205731,
+       -0.06358735
+      ],
+      [
+       0.02800719,
+       -0.99257956,
+       0.11832757
+      ],
+      [
+       -0.06068114,
+       -0.11984392,
+       -0.99093654
+      ]
+     ],
+     "center": [
+      -0.05864882,
+      -0.13317985,
+      -1.02360161
+     ],
+     "scale": 0.29127284
+    }
+   },
+   {
+    "img": "ex1/img2.jpg",
+    "mesh": "ex1/mesh2.bin",
+    "n_vertices": 201783,
+    "n_faces": 529862,
+    "original_n_faces": 15019033,
+    "bytes": 2831305,
+    "frame_index": 5,
+    "original_n_faces_prediction_layer": 7812491,
+    "normalization": {
+     "note": "p_web = (p_camera @ M - center) / scale (row vectors; camera = OpenCV input camera, metres)",
+     "M": [
+      [
+       0.99694943,
+       -0.01145573,
+       -0.07720486
+      ],
+      [
+       -0.00571679,
+       -0.9972308,
+       0.07414889
+      ],
+      [
+       -0.0778405,
+       -0.07348133,
+       -0.99425417
+      ]
+     ],
+     "center": [
+      -0.08138595,
+      -0.08848085,
+      -1.04115303
+     ],
+     "scale": 0.29634003
+    }
+   },
+   {
+    "img": "ex1/img3.jpg",
+    "mesh": "ex1/mesh3.bin",
+    "n_vertices": 210561,
+    "n_faces": 529804,
+    "original_n_faces": 15025650,
+    "bytes": 2911446,
+    "frame_index": 7,
+    "original_n_faces_prediction_layer": 7769538,
+    "normalization": {
+     "note": "p_web = (p_camera @ M - center) / scale (row vectors; camera = OpenCV input camera, metres)",
+     "M": [
+      [
+       0.9965719,
+       0.03898117,
+       -0.07297197
+      ],
+      [
+       0.04114328,
+       -0.99875058,
+       0.02836387
+      ],
+      [
+       -0.07177514,
+       -0.03126894,
+       -0.99693058
+      ]
+     ],
+     "center": [
+      -0.07065668,
+      -0.04360414,
+      -1.04500263
+     ],
+     "scale": 0.29461157
+    }
+   }
+  ]
+ },
+ {
+  "id": "ex2",
+  "source": "NeRSemble, subject 175 (MV10 hard set) [mv10ns_175]",
+  "dataset": "NeRSemble",
+  "identity_tag": "mv10ns_175",
+  "deck_video": "mv10ns_175_17s_sq",
+  "frames": [
+   {
+    "img": "ex2/img0.jpg",
+    "mesh": "ex2/mesh0.bin",
+    "n_vertices": 277249,
+    "n_faces": 729824,
+    "original_n_faces": 15285973,
+    "bytes": 3911640,
+    "frame_index": 0,
+    "original_n_faces_prediction_layer": 7709881,
+    "normalization": {
+     "note": "p_web = (p_camera @ M - center) / scale (row vectors; camera = OpenCV input camera, metres)",
+     "M": [
+      [
+       0.9744066,
+       0.04187491,
+       0.22085801
+      ],
+      [
+       -0.02748348,
+       -0.95293324,
+       0.30193194
+      ],
+      [
+       0.22310631,
+       -0.30027442,
+       -0.92739358
+      ]
+     ],
+     "center": [
+      0.22808999,
+      -0.35724848,
+      -0.93143055
+     ],
+     "scale": 0.30929543
+    }
+   },
+   {
+    "img": "ex2/img1.jpg",
+    "mesh": "ex2/mesh1.bin",
+    "n_vertices": 385997,
+    "n_faces": 1079702,
+    "original_n_faces": 15499999,
+    "bytes": 5592571,
+    "frame_index": 2,
+    "original_n_faces_prediction_layer": 8076791,
+    "normalization": {
+     "note": "p_web = (p_camera @ M - center) / scale (row vectors; camera = OpenCV input camera, metres)",
+     "M": [
+      [
+       0.99615788,
+       0.00027815,
+       0.08757509
+      ],
+      [
+       -0.02721321,
+       -0.94950704,
+       0.31256331
+      ],
+      [
+       0.08324011,
+       -0.31374561,
+       -0.94585135
+      ]
+     ],
+     "center": [
+      0.08133189,
+      -0.37072837,
+      -0.94321018
+     ],
+     "scale": 0.29963014
+    }
+   },
+   {
+    "img": "ex2/img2.jpg",
+    "mesh": "ex2/mesh2.bin",
+    "n_vertices": 245053,
+    "n_faces": 629842,
+    "original_n_faces": 13917200,
+    "bytes": 3428705,
+    "frame_index": 5,
+    "original_n_faces_prediction_layer": 6882241,
+    "normalization": {
+     "note": "p_web = (p_camera @ M - center) / scale (row vectors; camera = OpenCV input camera, metres)",
+     "M": [
+      [
+       0.99476663,
+       -0.03006568,
+       0.09764943
+      ],
+      [
+       -0.04578053,
+       -0.98557682,
+       0.16291859
+      ],
+      [
+       0.09134275,
+       -0.16653642,
+       -0.98179536
+      ]
+     ],
+     "center": [
+      0.08567367,
+      -0.23049421,
+      -1.01218653
+     ],
+     "scale": 0.30931641
+    }
+   },
+   {
+    "img": "ex2/img3.jpg",
+    "mesh": "ex2/mesh3.bin",
+    "n_vertices": 274731,
+    "n_faces": 729832,
+    "original_n_faces": 14706662,
+    "bytes": 3894453,
+    "frame_index": 7,
+    "original_n_faces_prediction_layer": 7241052,
+    "normalization": {
+     "note": "p_web = (p_camera @ M - center) / scale (row vectors; camera = OpenCV input camera, metres)",
+     "M": [
+      [
+       0.99411873,
+       -0.02630286,
+       0.10505286
+      ],
+      [
+       -0.04071705,
+       -0.98966205,
+       0.13751782
+      ],
+      [
+       0.10034972,
+       -0.14098648,
+       -0.98491256
+      ]
+     ],
+     "center": [
+      0.09656825,
+      -0.20750426,
+      -1.02005926
+     ],
+     "scale": 0.3062833
+    }
+   }
+  ]
+ },
+ {
+  "id": "ex3",
+  "source": "VFHQ in-the-wild video clip 1L2dmQ [wild_vf_1L2dmQ]",
+  "dataset": "VFHQ (in-the-wild video)",
+  "identity_tag": "wild_vf_1L2dmQ",
+  "deck_video": "wild_vf_1L2dmQ_12s_sq",
+  "frames": [
+   {
+    "img": "ex3/img0.jpg",
+    "mesh": "ex3/mesh0.bin",
+    "n_vertices": 213234,
+    "n_faces": 529824,
+    "original_n_faces": 14839481,
+    "bytes": 2923764,
+    "frame_index": 0,
+    "original_n_faces_prediction_layer": 7720439,
+    "normalization": {
+     "note": "p_web = (p_camera @ M - center) / scale (row vectors; camera = OpenCV input camera, metres)",
+     "M": [
+      [
+       0.99933176,
+       0.03654521,
+       -0.00068964
+      ],
+      [
+       0.03653979,
+       -0.9993098,
+       -0.00669071
+      ],
+      [
+       -0.00093368,
+       0.00666104,
+       -0.99997738
+      ]
+     ],
+     "center": [
+      0.00174093,
+      -0.00225644,
+      -1.06024873
+     ],
+     "scale": 0.30523293
+    }
+   },
+   {
+    "img": "ex3/img1.jpg",
+    "mesh": "ex3/mesh1.bin",
+    "n_vertices": 213151,
+    "n_faces": 529816,
+    "original_n_faces": 14958418,
+    "bytes": 2929937,
+    "frame_index": 2,
+    "original_n_faces_prediction_layer": 7805640,
+    "normalization": {
+     "note": "p_web = (p_camera @ M - center) / scale (row vectors; camera = OpenCV input camera, metres)",
+     "M": [
+      [
+       0.99319007,
+       -0.027466,
+       -0.11322151
+      ],
+      [
+       -0.01707203,
+       -0.9956339,
+       0.09176973
+      ],
+      [
+       -0.11524772,
+       -0.08921187,
+       -0.9893226
+      ]
+     ],
+     "center": [
+      -0.12516247,
+      -0.09670422,
+      -1.03488644
+     ],
+     "scale": 0.2940456
+    }
+   },
+   {
+    "img": "ex3/img2.jpg",
+    "mesh": "ex3/mesh2.bin",
+    "n_vertices": 183063,
+    "n_faces": 429857,
+    "original_n_faces": 14336638,
+    "bytes": 2471203,
+    "frame_index": 5,
+    "original_n_faces_prediction_layer": 7376709,
+    "normalization": {
+     "note": "p_web = (p_camera @ M - center) / scale (row vectors; camera = OpenCV input camera, metres)",
+     "M": [
+      [
+       0.99383095,
+       -0.08866095,
+       -0.06662794
+      ],
+      [
+       -0.08575516,
+       -0.99528677,
+       0.04528031
+      ],
+      [
+       -0.07032851,
+       -0.03928728,
+       -0.99674992
+      ]
+     ],
+     "center": [
+      -0.08731074,
+      -0.04986871,
+      -1.05574325
+     ],
+     "scale": 0.30204589
+    }
+   },
+   {
+    "img": "ex3/img3.jpg",
+    "mesh": "ex3/mesh3.bin",
+    "n_vertices": 205932,
+    "n_faces": 529846,
+    "original_n_faces": 14500352,
+    "bytes": 2853632,
+    "frame_index": 7,
+    "original_n_faces_prediction_layer": 7587337,
+    "normalization": {
+     "note": "p_web = (p_camera @ M - center) / scale (row vectors; camera = OpenCV input camera, metres)",
+     "M": [
+      [
+       0.9931714,
+       -0.08927579,
+       -0.07510256
+      ],
+      [
+       -0.08558467,
+       -0.99502402,
+       0.05101441
+      ],
+      [
+       -0.0792832,
+       -0.04423842,
+       -0.99587004
+      ]
+     ],
+     "center": [
+      -0.09601918,
+      -0.05470891,
+      -1.04996961
+     ],
+     "scale": 0.29989208
+    }
+   }
+  ]
+ },
+ {
+  "id": "ex4",
+  "source": "VFHQ in-the-wild video clip ka64cy [wv_vf_ka64cy]",
+  "dataset": "VFHQ (in-the-wild video)",
+  "identity_tag": "wv_vf_ka64cy",
+  "deck_video": "wv_vf_ka64cy_12s_sq",
+  "frames": [
+   {
+    "img": "ex4/img0.jpg",
+    "mesh": "ex4/mesh0.bin",
+    "n_vertices": 349451,
+    "n_faces": 879766,
+    "original_n_faces": 13991069,
+    "bytes": 4830888,
+    "frame_index": 0,
+    "original_n_faces_prediction_layer": 7511009,
+    "normalization": {
+     "note": "p_web = (p_camera @ M - center) / scale (row vectors; camera = OpenCV input camera, metres)",
+     "M": [
+      [
+       0.96611861,
+       -0.04245215,
+       -0.25458329
+      ],
+      [
+       -0.07352074,
+       -0.9907808,
+       -0.11378977
+      ],
+      [
+       -0.24740562,
+       0.12865156,
+       -0.96033288
+      ]
+     ],
+     "center": [
+      -0.26886841,
+      0.13388181,
+      -1.01847954
+     ],
+     "scale": 0.30453214
+    }
+   },
+   {
+    "img": "ex4/img1.jpg",
+    "mesh": "ex4/mesh1.bin",
+    "n_vertices": 349754,
+    "n_faces": 879760,
+    "original_n_faces": 13909862,
+    "bytes": 4841036,
+    "frame_index": 2,
+    "original_n_faces_prediction_layer": 7304564,
+    "normalization": {
+     "note": "p_web = (p_camera @ M - center) / scale (row vectors; camera = OpenCV input camera, metres)",
+     "M": [
+      [
+       0.97421622,
+       -0.01762324,
+       -0.22492704
+      ],
+      [
+       -0.00480419,
+       -0.99833898,
+       0.05741262
+      ],
+      [
+       -0.22556523,
+       -0.05485171,
+       -0.97268269
+      ]
+     ],
+     "center": [
+      -0.2346768,
+      -0.06630139,
+      -1.00959684
+     ],
+     "scale": 0.2962507
+    }
+   },
+   {
+    "img": "ex4/img2.jpg",
+    "mesh": "ex4/mesh2.bin",
+    "n_vertices": 282701,
+    "n_faces": 729706,
+    "original_n_faces": 13485275,
+    "bytes": 3953274,
+    "frame_index": 5,
+    "original_n_faces_prediction_layer": 7109013,
+    "normalization": {
+     "note": "p_web = (p_camera @ M - center) / scale (row vectors; camera = OpenCV input camera, metres)",
+     "M": [
+      [
+       0.97726173,
+       0.06219992,
+       -0.20270837
+      ],
+      [
+       0.08305505,
+       -0.99190539,
+       0.09604977
+      ],
+      [
+       -0.19509324,
+       -0.11070172,
+       -0.97451719
+      ]
+     ],
+     "center": [
+      -0.18920374,
+      -0.12407736,
+      -1.00418147
+     ],
+     "scale": 0.29416737
+    }
+   },
+   {
+    "img": "ex4/img3.jpg",
+    "mesh": "ex4/mesh3.bin",
+    "n_vertices": 346063,
+    "n_faces": 879776,
+    "original_n_faces": 13545005,
+    "bytes": 4811581,
+    "frame_index": 7,
+    "original_n_faces_prediction_layer": 7175711,
+    "normalization": {
+     "note": "p_web = (p_camera @ M - center) / scale (row vectors; camera = OpenCV input camera, metres)",
+     "M": [
+      [
+       0.97324368,
+       0.0623875,
+       -0.22114369
+      ],
+      [
+       0.09384162,
+       -0.98643175,
+       0.13470768
+      ],
+      [
+       -0.20973908,
+       -0.15185588,
+       -0.96589301
+      ]
+     ],
+     "center": [
+      -0.20217391,
+      -0.16957591,
+      -0.99069012
+     ],
+     "scale": 0.29347268
+    }
+   }
+  ]
+ },
+ {
+  "id": "ex5",
+  "source": "AVA-256, subject FXN596 (MV10 hard set) [mv10ava_FXN596]",
+  "dataset": "AVA-256",
+  "identity_tag": "mv10ava_FXN596",
+  "deck_video": "mv10ava_FXN596_12s_sq",
+  "frames": [
+   {
+    "img": "ex5/img0.jpg",
+    "mesh": "ex5/mesh0.bin",
+    "n_vertices": 618546,
+    "n_faces": 1659702,
+    "original_n_faces": 15500000,
+    "bytes": 8772798,
+    "frame_index": 0,
+    "original_n_faces_prediction_layer": 9511850,
+    "normalization": {
+     "note": "p_web = (p_camera @ M - center) / scale (row vectors; camera = OpenCV input camera, metres)",
+     "M": [
+      [
+       0.9994607,
+       -0.01850752,
+       0.02712545
+      ],
+      [
+       -0.02016915,
+       -0.99785232,
+       0.06232133
+      ],
+      [
+       0.02591378,
+       -0.06283481,
+       -0.99768746
+      ]
+     ],
+     "center": [
+      0.0199871,
+      -0.08132683,
+      -1.04384939
+     ],
+     "scale": 0.4182677
+    }
+   },
+   {
+    "img": "ex5/img1.jpg",
+    "mesh": "ex5/mesh1.bin",
+    "n_vertices": 736470,
+    "n_faces": 1959570,
+    "original_n_faces": 15499999,
+    "bytes": 10428385,
+    "frame_index": 2,
+    "original_n_faces_prediction_layer": 10158477,
+    "normalization": {
+     "note": "p_web = (p_camera @ M - center) / scale (row vectors; camera = OpenCV input camera, metres)",
+     "M": [
+      [
+       0.99988025,
+       0.01270346,
+       -0.0088377
+      ],
+      [
+       0.01458262,
+       -0.96459856,
+       0.26331912
+      ],
+      [
+       -0.00517976,
+       -0.26341646,
+       -0.9646683
+      ]
+     ],
+     "center": [
+      -0.01189908,
+      -0.30053981,
+      -1.01322496
+     ],
+     "scale": 0.43763941
+    }
+   },
+   {
+    "img": "ex5/img2.jpg",
+    "mesh": "ex5/mesh2.bin",
+    "n_vertices": 1018610,
+    "n_faces": 2659116,
+    "original_n_faces": 15499999,
+    "bytes": 14309111,
+    "frame_index": 5,
+    "original_n_faces_prediction_layer": 11466040,
+    "normalization": {
+     "note": "p_web = (p_camera @ M - center) / scale (row vectors; camera = OpenCV input camera, metres)",
+     "M": [
+      [
+       0.99963236,
+       0.01570755,
+       -0.02210014
+      ],
+      [
+       0.02039602,
+       -0.97268791,
+       0.23121903
+      ],
+      [
+       -0.01786466,
+       -0.23158478,
+       -0.97265068
+      ]
+     ],
+     "center": [
+      -0.02715261,
+      -0.25980648,
+      -0.99873584
+     ],
+     "scale": 0.42105064
+    }
+   },
+   {
+    "img": "ex5/img3.jpg",
+    "mesh": "ex5/mesh3.bin",
+    "n_vertices": 718184,
+    "n_faces": 1959579,
+    "original_n_faces": 15499999,
+    "bytes": 10301948,
+    "frame_index": 7,
+    "original_n_faces_prediction_layer": 10400229,
+    "normalization": {
+     "note": "p_web = (p_camera @ M - center) / scale (row vectors; camera = OpenCV input camera, metres)",
+     "M": [
+      [
+       0.99798745,
+       -0.06071851,
+       -0.01828406
+      ],
+      [
+       -0.05888517,
+       -0.99437277,
+       0.08806431
+      ],
+      [
+       -0.02352831,
+       -0.08681041,
+       -0.99594697
+      ]
+     ],
+     "center": [
+      -0.03594779,
+      -0.10512379,
+      -1.04281734
+     ],
+     "scale": 0.42065876
+    }
+   }
+  ]
+ }
+]

@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta name="description" content="Head Anything: Correspondence-Guided Joint Generation of 3D Heads from Few Images">
+    <meta name="keywords" content="3D Head Generation, Multi-Image 3D Reconstruction, Correspondence Attention, 3D Generative Models, Head Avatars">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Head Anything: Correspondence-Guided Joint Generation of 3D Heads from Few Images</title>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-E0HR9YQK2K"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-E0HR9YQK2K');
+    </script>
+
+    <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+
+    <link rel="stylesheet" href="./static/css/bulma.min.css">
+    <link rel="stylesheet" href="./static/css/bulma-carousel.min.css">
+    <link rel="stylesheet" href="./static/css/bulma-slider.min.css">
+    <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+    <link rel="stylesheet" href="./static/css/index.css">
+    <link rel="stylesheet" href="./static/css/headanything.css">
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script defer src="./static/js/fontawesome.all.min.js"></script>
+    <script src="./static/js/bulma-carousel.min.js"></script>
+    <script src="./static/js/bulma-slider.min.js"></script>
+    <script src="./static/js/index.js"></script>
+    <script type="text/x-mathjax-config">
+      MathJax.Hub.Config({tex2jax: {inlineMath: [['$','$'], ['\\(','\\)']]}});
+    </script>
+    <script type="text/javascript"
+      src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML">
+    </script>
+</head>
+
+<body>
+
+    <section class="hero">
+        <div class="hero-body">
+            <div class="container ha-title-container">
+                <div class="columns is-centered">
+                    <div class="column has-text-centered">
+                        <h1 class="title is-1 publication-title ha-title">Head Anything: Correspondence-Guided Joint Generation of 3D&nbsp;Heads from Few Images</h1>
+
+                        <div class="is-size-5 publication-authors">
+                            <span class="author-block">
+                                <a href="https://kocasariumut.github.io/">Umut Kocasarı</a><sup>1</sup>,</span>
+                            <span class="author-block">
+                                <a href="https://baranowskibrt.github.io/">Bartłomiej Baranowski</a><sup>1</sup>,</span>
+                            <span class="author-block">
+                                <a href="https://scholar.google.com/citations?user=9qqtzK4AAAAJ&hl=en">Richard Shaw</a><sup>2</sup>,</span>
+                            <span class="author-block">
+                                <a href="https://scholar.google.com/citations?user=oLWr6EwAAAAJ&hl=en">Eduardo Pérez-Pellitero</a><sup>2</sup>,</span>
+                            <span class="author-block">
+                                <a href="https://niessnerlab.org/members/matthias_niessner/profile.html">Matthias
+                                    Nießner</a><sup>1</sup>
+                            </span>
+                        </div>
+
+                        <div class="is-size-5 publication-authors">
+                            <span class="author-block"><sup>1</sup>Technical University of Munich,</span>
+                            <span class="author-block"><sup>2</sup>Huawei Noah’s Ark Lab</span>
+                        </div>
+
+                        <div class="column has-text-centered">
+                            <div class="publication-links">
+                                <!-- PDF Link. -->
+                                <span class="link-block">
+                                    <a href="./static/HeadAnything.pdf" class="external-link button is-normal is-rounded is-dark">
+                                        <span class="icon">
+                                            <i class="fas fa-file-pdf"></i>
+                                        </span>
+                                        <span>Paper</span>
+                                    </a>
+                                </span>
+                                <!-- arXiv Link (placeholder). -->
+                                <span class="link-block">
+                                    <a href="#" class="external-link button is-normal is-rounded is-dark is-placeholder" title="Coming soon">
+                                        <span class="icon">
+                                            <i class="ai ai-arxiv"></i>
+                                        </span>
+                                        <span>arXiv</span>
+                                    </a>
+                                </span>
+                                <!-- Video Link. -->
+                                <span class="link-block">
+                                    <a href="https://youtu.be/EQm6y_Z0Frk" target="_blank" class="external-link button is-normal is-rounded is-dark">
+                                        <span class="icon">
+                                            <svg class="svg-inline--fa fa-youtube fa-w-18" aria-hidden="true"
+                                                focusable="false" data-prefix="fab" data-icon="youtube" role="img"
+                                                xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"
+                                                data-fa-i2svg="">
+                                                <path fill="currentColor"
+                                                    d="M549.655 124.083c-6.281-23.65-24.787-42.276-48.284-48.597C458.781 64 288 64 288 64S117.22 64 74.629 75.486c-23.497 6.322-42.003 24.947-48.284 48.597-11.412 42.867-11.412 132.305-11.412 132.305s0 89.438 11.412 132.305c6.281 23.65 24.787 41.5 48.284 47.821C117.22 448 288 448 288 448s170.78 0 213.371-11.486c23.497-6.321 42.003-24.171 48.284-47.821 11.412-42.867 11.412-132.305 11.412-132.305s0-89.438-11.412-132.305zm-317.51 213.508V175.185l142.739 81.205-142.739 81.201z">
+                                                </path>
+                                            </svg>
+                                        </span>
+                                        <span>Video</span>
+                                    </a>
+                                </span>
+                                <!-- Github Link. -->
+                                <span class="link-block">
+                                    <a href="https://github.com/kocasariumut/HeadAnything" target="_blank" class="external-link button is-normal is-rounded is-dark">
+                                        <span class="icon">
+                                            <i class="fab fa-github"></i>
+                                        </span>
+                                        <span>Code</span>
+                                    </a>
+                                </span>
+                                <span class="link-block"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+<!-- Teaser video: plays directly, no player controls (as on the Face Anything page). -->
+<section class="hero teaser">
+  <div class="hero-body">
+    <div class="ha-wide">
+      <video autoplay muted loop playsinline poster="./static/videos/teaser_h_poster.jpg" class="ha-wide-video" style="--ar: 2.2430;">
+        <source src="./static/videos/teaser_h.mp4" type="video/mp4">
+      </video>
+      <h2 class="subtitle has-text-centered ha-teaser-text" style="margin-top: 0rem;">
+        From a few images of a person, <b>Head Anything</b> jointly generates one detailed 3D head mesh per image.
+        Each mesh follows its own image while borrowing the regions it cannot see from the other images.
+      </h2>
+    </div>
+  </div>
+</section>
+
+
+<!-- Second video: autoplay + player controls (pause, fullscreen), as on the Face Anything page. -->
+<section class="hero is-light is-small">
+  <div class="hero-body">
+    <div style="text-align: center;">
+      <p style="font-size: 28px;">
+          Results of <b>Head Anything</b> on real images.
+      </p>
+      <p>
+          Meshes generated from four input frames each, on in-the-wild videos and multi-view captures, textured with a separately fine-tuned texture model.
+      </p>
+    </div>
+    <div class="ha-wide" style="margin-top: 1rem;">
+      <video autoplay controls muted loop playsinline poster="./static/videos/results_h_poster.jpg" class="ha-wide-video" style="--ar: 2.2222;">
+        <source src="./static/videos/results_h.mp4" type="video/mp4">
+      </video>
+    </div>
+  </div>
+</section>
+
+
+<!-- Interactive meshes -->
+<section class="hero is-small" id="interactive-results">
+  <div class="hero-body">
+    <div style="text-align: center;">
+      <p style="font-size: 28px;">
+          Interactive Results
+      </p>
+      <p>
+          Four input images of a person (top) and the four meshes <b>Head Anything</b> generates jointly from them (bottom).
+      </p>
+    </div>
+    <div class="ha-wide" style="margin-top: 0.75rem;">
+      <div class="ha-example-tabs"></div>
+      <div class="ha-controls">
+        <div class="buttons has-addons" style="margin-bottom: 0;">
+          <label class="radio" style="margin-right: 12px;"><input type="radio" name="ha-material" value="normals" checked> Normals</label>
+          <label class="radio"><input type="radio" name="ha-material" value="shaded"> Shaded</label>
+        </div>
+        <label class="checkbox"><input type="checkbox" id="ha-link" checked> Rotate all views together</label>
+        <button class="button is-small is-rounded" id="ha-reset" type="button">Reset view</button>
+      </div>
+      <div class="ha-grid">
+        <div class="ha-cell"><img class="ha-input" alt="Input image 1"><div class="ha-viewer"><div class="ha-loading"></div></div></div>
+        <div class="ha-cell"><img class="ha-input" alt="Input image 2"><div class="ha-viewer"><div class="ha-loading"></div></div></div>
+        <div class="ha-cell"><img class="ha-input" alt="Input image 3"><div class="ha-viewer"><div class="ha-loading"></div></div></div>
+        <div class="ha-cell"><img class="ha-input" alt="Input image 4"><div class="ha-viewer"><div class="ha-loading"></div></div></div>
+      </div>
+      <p class="ha-hint">Drag to rotate, scroll to zoom. Choose an example above.</p>
+    </div>
+  </div>
+</section>
+
+
+    <section class="section">
+        <div class="container is-max-desktop">
+            <!-- Abstract. -->
+            <div class="columns is-centered has-text-centered">
+                <div class="column is-four-fifths">
+                    <h2 class="title is-3">Abstract</h2>
+                    <div class="content has-text-justified">
+                        <p>
+                            Large image-to-3D generators recover detailed heads from a single photograph but treat every image as a new object. For several images of one person, they hallucinate unseen regions independently without using information from the other images. We present Head Anything, which generates detailed head meshes from a few images with changing expressions and viewpoints. Instead of training a multi-image prior, we turn a pretrained single-image generator with a native 3D latent space into a joint generator that denoises all images together. Since global attention between images is hard to learn from scarce 3D head data, lightweight correspondence-attention adapters let every 3D token attend only to its corresponding points in the other images. We obtain correspondences by fitting a neural parametric head model to the generator's own single-image outputs, requiring no ground truth at test time. Training on both ground-truth and fitted correspondences makes the adapters robust to fitting errors. Each mesh stays pixel-aligned with its own image and borrows the unseen regions from all others. On head scans, Head Anything lowers the head Chamfer distance of the best image-to-3D generator by 32% and its cross-frame inconsistency by 47%, and its meshes improve face tracking. Code and models will be released.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Paper video. -->
+            <div class="columns is-centered has-text-centered">
+                <div class="column is-four-fifths">
+                    <h2 class="title is-3">Video</h2>
+                    <div class="publication-video">
+                        <iframe src="https://www.youtube.com/embed/EQm6y_Z0Frk" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                </div>
+            </div>
+            <!--/ Paper video. -->
+        </div>
+    </section>
+
+
+    <!-- Dataset examples (talk slides 3-5) -->
+    <section class="hero is-light is-small">
+    <div class="hero-body">
+        <div style="text-align: center;">
+            <p style="font-size: 28px;">
+                Dataset Examples
+            </p>
+            <p>
+                We fine-tune the single-image generator on photorealistic renders of NPHM head scans, and train the joint generator with the scans' registrations as ground-truth correspondences.
+            </p>
+        </div>
+
+        <div class="ha-wide" style="margin-top: 1.25rem;">
+            <div class="ha-block">
+                <div class="ha-block-title">Photorealistic NPHM renders and GT scans</div>
+                <div class="ha-label-row">
+                    <span style="left: 5.85%;">Input</span><span style="left: 17.88%;">GT scan</span>
+                    <span style="left: 31.27%;">Input</span><span style="left: 43.30%;">GT scan</span>
+                    <span style="left: 56.70%;">Input</span><span style="left: 68.73%;">GT scan</span>
+                    <span style="left: 82.12%;">Input</span><span style="left: 94.15%;">GT scan</span>
+                </div>
+                <img src="./static/images/dataset_photoreal_pairs.jpg" alt="Photorealistic NPHM renders and GT scan normals" style="width: 100%;" loading="lazy">
+            </div>
+
+            <div class="ha-block-title">One identity in four expressions</div>
+            <div class="columns is-centered">
+                <div class="column is-half">
+                    <div class="ha-rowlabel-figure">
+                        <div class="ha-rowlabels" style="width: 9.5em;">
+                            <span style="top: 16.27%;">Photoreal render</span>
+                            <span style="top: 50%;">GT scan</span>
+                            <span style="top: 83.73%;">Correspondences<br>(registrations)</span>
+                        </div>
+                        <img src="./static/images/dataset_nphm_1.jpg" alt="NPHM identity: renders, scans and correspondences" loading="lazy">
+                    </div>
+                </div>
+                <div class="column is-half">
+                    <div class="ha-rowlabel-figure">
+                        <div class="ha-rowlabels" style="width: 9.5em;">
+                            <span style="top: 16.27%;">Photoreal render</span>
+                            <span style="top: 50%;">GT scan</span>
+                            <span style="top: 83.73%;">Correspondences<br>(registrations)</span>
+                        </div>
+                        <img src="./static/images/dataset_nphm_2.jpg" alt="NPHM identity: renders, scans and correspondences" loading="lazy">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    </section>
+
+
+    <!-- Comparisons on real images (talk slides 15-16) -->
+    <section class="hero is-small">
+    <div class="hero-body">
+        <div style="text-align: center;">
+            <p style="font-size: 28px;">
+                Mesh Generation Comparisons on Real Images
+            </p>
+            <p class="ha-section-sub">
+                Parametric models recover plausible faces but represent hair as a smooth volume at best, while image-to-3D generators often miss the specific facial shape and produce noisy hair. Meshes are rendered with surface normal colours.
+            </p>
+        </div>
+
+        <div class="ha-wide">
+            <div class="ha-block">
+                <div class="ha-block-title">AVA-256</div>
+                <video class="ha-video" data-src="./static/comparisons/ava256.mp4" controls muted loop playsinline preload="none"></video>
+                <video class="ha-video ha-row2" data-src="./static/comparisons/ava256_2.mp4" controls muted loop playsinline preload="none"></video>
+                <div class="ha-label-row">
+                    <span style="left: 7.05%;">Input</span><span style="left: 21.37%;">MonoNPHM</span><span style="left: 35.68%;">Pixel3DMM</span><span style="left: 50.00%;">TRELLIS.2</span><span style="left: 64.32%;">Hunyuan3D-2.1</span><span style="left: 78.63%;">Pixal3D</span><span class="ha-ours" style="left: 92.95%;">Ours</span>
+                </div>
+            </div>
+            <div class="ha-block">
+                <div class="ha-block-title">CelebV-HQ</div>
+                <video class="ha-video" data-src="./static/comparisons/celebvhq.mp4" controls muted loop playsinline preload="none"></video>
+                <video class="ha-video ha-row2" data-src="./static/comparisons/celebvhq_2.mp4" controls muted loop playsinline preload="none"></video>
+                <div class="ha-label-row">
+                    <span style="left: 7.05%;">Input</span><span style="left: 21.37%;">MonoNPHM</span><span style="left: 35.68%;">Pixel3DMM</span><span style="left: 50.00%;">TRELLIS.2</span><span style="left: 64.32%;">Hunyuan3D-2.1</span><span style="left: 78.63%;">Pixal3D</span><span class="ha-ours" style="left: 92.95%;">Ours</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    </section>
+
+
+    <!-- Error maps on head scans (talk slides 17-18) -->
+    <section class="hero is-light is-small">
+    <div class="hero-body">
+        <div style="text-align: center;">
+            <p style="font-size: 28px;">
+                Mesh Error on Head Scans
+            </p>
+            <p class="ha-section-sub">
+                Colours show the distance to the ground-truth scan. Head Anything lowers the head Chamfer distance of the best image-to-3D generator by 32% and its cross-frame inconsistency by 47%.
+            </p>
+        </div>
+
+        <div class="ha-wide">
+            <div class="ha-block">
+                <div class="ha-block-title">NPHM</div>
+                <video class="ha-video" data-src="./static/comparisons/nphm_1.mp4" controls muted loop playsinline preload="none"></video>
+                <video class="ha-video" data-src="./static/comparisons/nphm_2.mp4" controls muted loop playsinline preload="none" style="margin-top: 6px;"></video>
+                <div class="ha-label-row">
+                    <span style="left: 5.07%;">Input</span><span style="left: 15.87%;">MonoNPHM</span><span style="left: 27.03%;">Pixel3DMM</span><span style="left: 40.64%;">TRELLIS.2</span><span style="left: 55.25%;">Hunyuan3D-2.1</span><span style="left: 67.93%;">Pixal3D</span><span class="ha-ours" style="left: 80.55%;">Ours</span><span style="left: 93.57%;">GT scan</span>
+                </div>
+                <div class="ha-colorbar"><span>0 mm</span><img src="./static/images/colorbar_jet_0-8mm.png" alt="error colour bar"><span>&ge; 8 mm</span></div>
+            </div>
+            <div class="ha-block">
+                <div class="ha-block-title">FaceVerse</div>
+                <video class="ha-video" data-src="./static/comparisons/faceverse_1.mp4" controls muted loop playsinline preload="none"></video>
+                <video class="ha-video" data-src="./static/comparisons/faceverse_2.mp4" controls muted loop playsinline preload="none" style="margin-top: 6px;"></video>
+                <div class="ha-label-row">
+                    <span style="left: 6.15%;">Input</span><span style="left: 18.68%;">MonoNPHM</span><span style="left: 31.21%;">Pixel3DMM</span><span style="left: 43.74%;">TRELLIS.2</span><span style="left: 56.26%;">Hunyuan3D-2.1</span><span style="left: 68.79%;">Pixal3D</span><span class="ha-ours" style="left: 81.32%;">Ours</span><span style="left: 93.85%;">GT scan</span>
+                </div>
+                <div class="ha-colorbar"><span>0 mm</span><img src="./static/images/colorbar_jet_0-8mm.png" alt="error colour bar"><span>&ge; 8 mm</span></div>
+            </div>
+        </div>
+    </div>
+    </section>
+
+
+    <!-- Back-of-head consistency and number of images (talk slides 19-20) -->
+    <section class="hero is-small">
+    <div class="hero-body">
+        <div class="ha-wide">
+            <div class="ha-block">
+                <p class="ha-section-title">Back-of-Head Consistency</p>
+                <p class="ha-section-sub">
+                    The back of the head is not visible in any input image. Generating each frame independently, Pixal3D-FT hallucinates a different hairstyle for every frame, while our meshes, denoised jointly and coupled at corresponding points, share one hairstyle (NeRSemble, side views).
+                </p>
+                <div class="columns is-centered">
+                    <div class="column is-four-fifths">
+                        <div class="ha-rowlabel-figure">
+                            <div class="ha-rowlabels" style="width: 7em;">
+                                <span style="top: 16.42%;">Input</span>
+                                <span style="top: 50%;">Pixal3D-FT</span>
+                                <span class="ha-ours" style="top: 83.58%; font-weight: 700;">Ours</span>
+                            </div>
+                            <img src="./static/images/backhead.jpg" alt="Back-of-head consistency" loading="lazy">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ha-block">
+                <p class="ha-section-title">More Images</p>
+                <p class="ha-section-sub">
+                    A target frame generated from one, two and four images of the same person, with fixed noise. The mesh becomes more accurate and complete as images are added (NPHM, colours show the distance to the GT scan).
+                </p>
+                <video class="ha-video" data-src="./static/comparisons/more_images.mp4" controls muted loop playsinline preload="none"></video>
+                <div class="ha-label-row">
+                    <span style="left: 9.86%;">Input</span><span style="left: 29.93%;">1 image</span><span style="left: 50.00%;">2 images</span><span style="left: 70.07%;">4 images</span><span style="left: 90.14%;">GT scan</span>
+                </div>
+                <div class="ha-colorbar"><span>0 mm</span><img src="./static/images/colorbar_jet_0-8mm.png" alt="error colour bar"><span>&ge; 8 mm</span></div>
+            </div>
+        </div>
+    </div>
+    </section>
+
+
+    <section class="section">
+        <div class="container is-max-desktop">
+
+    <!-- Method overview. -->
+    <div class="columns is-centered" style="margin-top: 15px">
+        <div class="column is-full-width">
+            <h2 class="title is-3">Method Overview</h2>
+            <img src="./static/images/framework.png" alt="Head Anything architecture overview"/>
+            <div class="content has-text-justified" style="padding-top: 15px">
+                <p><b>1.</b> We build on Pixal3D, a pretrained single-image generator with a native 3D latent space. A sparse-structure flow (S1) decides the occupied voxels, and a structured-latent flow (S2) generates the detailed geometry on them.</p>
+                <p><b>2.</b> We first fine-tune the generator on photorealistic renders of NPHM head scans, which gives a strong single-image head prior (Pixal3D-FT).</p>
+                <p><b>3.</b> Each image conditions the generator through DINOv3 features. The patch tokens are back-projected onto the grid tokens, so every mesh stays pixel-aligned with its own image, and the global tokens enter through cross-attention.</p>
+                <p><b>4.</b> All images are denoised jointly. Lightweight correspondence-attention adapters after every third transformer block couple the images at corresponding points, in both stages.</p>
+                <p><b>5.</b> The correspondences are bootstrapped from the generator itself: we fit FLAME, initialised from Pixel3DMM, and then one MonoNPHM model to the single-image meshes of all images, so no ground truth is needed at test time.</p>
+                <p><b>6.</b> Training on both ground-truth correspondences from the NPHM registrations and fitted correspondences makes the adapters robust to fitting errors.</p>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Correspondence attention. -->
+    <div class="columns is-centered" style="margin-top: 15px">
+        <div class="column is-full-width">
+            <h2 class="title is-3">Correspondence Attention</h2>
+            <img src="./static/images/correspondence_attention.png" alt="Correspondence attention"/>
+            <div class="content has-text-justified" style="padding-top: 15px">
+                <p><b>1.</b> Global attention between images is hard to learn from a few hundred scanned identities. Instead, every 3D token attends only to its corresponding points in the other images.</p>
+                <p><b>2.</b> A correspondence map $\Phi_{f\to g}$ maps a token position of image $f$ to its corresponding point in image $g$.</p>
+                <p><b>3.</b> In the dense sparse-structure stage (S1), keys are sampled trilinearly at the corresponding point. In the sparse structured-latent stage (S2), keys come from the $K$ nearest occupied tokens, and their offsets and depths are embedded into the keys.</p>
+                <p><b>4.</b> The adapter attends to these keys alongside a learned null key-value pair, so a token can ignore occluded or incorrect correspondences.</p>
+                <p><b>5.</b> Its gated output is added to the residual stream through a zero-initialised projection, so training starts from the single-image generator and keeps its prior.</p>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="columns is-centered">
+        <div class="column is-full-width">
+            <h2 class="title is-3">Related Links</h2>
+
+            <div class="content has-text-justified">
+
+                <p>
+                    <b>Base generator:</b>
+                    <a href="https://arxiv.org/abs/2605.10922">Pixal3D</a>, built on the design of
+                    <a href="https://microsoft.github.io/TRELLIS/">TRELLIS</a> and
+                    <a href="https://microsoft.github.io/TRELLIS.2/">TRELLIS.2</a>, with
+                    <a href="https://github.com/facebookresearch/dinov3">DINOv3</a> image features.
+                </p>
+
+                <p>
+                    <b>Image-to-3D generators:</b>
+                    <a href="https://arxiv.org/abs/2502.06608">TripoSG</a>,
+                    <a href="https://arxiv.org/abs/2506.15442">Hunyuan3D-2.1</a>, and
+                    <a href="https://arxiv.org/abs/2505.17412">Direct3D-S2</a>.
+                </p>
+
+                <p>
+                    <b>Parametric head models and trackers:</b>
+                    <a href="https://flame.is.tue.mpg.de/">FLAME</a>,
+                    <a href="https://simongiebenhain.github.io/NPHM/">NPHM</a>,
+                    <a href="https://simongiebenhain.github.io/MonoNPHM/">MonoNPHM</a>,
+                    <a href="https://simongiebenhain.github.io/pixel3dmm/">Pixel3DMM</a>, and
+                    <a href="https://github.com/ShenhanQian/VHAP">VHAP</a>.
+                </p>
+
+                <p>
+                    <b>Feed-forward 4D face reconstruction:</b>
+                    <a href="../FaceAnything/">Face Anything</a>.
+                </p>
+
+                <p>
+                    <b>Datasets:</b>
+                    <a href="https://simongiebenhain.github.io/NPHM/">NPHM</a>,
+                    <a href="https://github.com/LizhenWangT/FaceVerse">FaceVerse</a>,
+                    <a href="https://tobias-kirschstein.github.io/nersemble/">NeRSemble</a>,
+                    <a href="https://github.com/facebookresearch/ava-256">AVA-256</a>,
+                    <a href="https://liangbinxie.github.io/projects/vfhq/">VFHQ</a>, and
+                    <a href="https://celebv-hq.github.io/">CelebV-HQ</a>.
+                </p>
+
+            </div>
+        </div>
+    </div>
+    </div>
+    </section>
+
+
+    <section class="section" id="BibTeX">
+        <div class="container is-max-desktop content">
+            <h2 class="title">BibTeX</h2>
+            <pre><code>Coming soon.</code></pre>
+        </div>
+    </section>
+
+
+    <footer class="footer">
+        <div class="container">
+            <div class="content has-text-centered">
+                <a class="icon-link" href="https://github.com/kocasariumut" class="external-link">
+                    <i class="fab fa-github"></i>
+                </a>
+            </div>
+            <div class="columns is-centered">
+                <div class="column is-8">
+                    <div class="content">
+                        <p style="text-align:center">
+                            Source code borrowed from <a href="https://keunhong.com/">Keunhong Park</a>'s
+                            <a href="https://nerfies.github.io/">Nerfies website</a> and especially
+                            <a href="https://simongiebenhain.github.io/">Simon Giebenhain's</a> adoption for
+                            <a href="https://simongiebenhain.github.io/Pix2NPHM/">Pix2NPHM</a>.
+                        </p>
+                        <p style="text-align:center">
+                            Please contact <a href="https://kocasariumut.github.io/">Umut Kocasari</a> for feedback and questions.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- Comparison videos load and play only when they scroll into view (keeps the page light). -->
+    <script>
+      (function () {
+        const vids = document.querySelectorAll('video[data-src]');
+        const io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            const v = e.target;
+            if (e.isIntersecting) {
+              if (!v.src) { v.src = v.dataset.src; v.load(); }
+              const p = v.play(); if (p && p.catch) p.catch(function () {});
+            } else if (v.src) {
+              v.pause();
+            }
+          });
+        }, { rootMargin: '300px 0px' });
+        vids.forEach(function (v) { io.observe(v); });
+      })();
+    </script>
+
+    <!-- Import maps polyfill (as on the Face Anything page) -->
+    <script async src="https://unpkg.com/es-module-shims@1.3.6/dist/es-module-shims.js"></script>
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "./js/three.module.js"
+            }
+        }
+    </script>
+    <script type="module" src="./static/js/mesh_viewer.js"></script>
+</body>
+
+</html>
