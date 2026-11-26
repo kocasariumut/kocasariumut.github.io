@@ -241,6 +241,7 @@ h2 {
 .contact .email { font-size: 1.1rem; font-weight: 600; }
 
 footer {
+  text-align: center;
   margin-top: 48px;
   padding-top: 18px;
   border-top: 1px solid var(--rule);
@@ -255,7 +256,6 @@ footer {
   .intro .photo { order: -1; width: 180px; justify-self: center; }
   .intro h1, .role { text-align: center; }
   #publications h2 { text-align: center; }
-  footer { text-align: center; }
   .intro h1 { font-size: 2.1rem; }
   .pub { grid-template-columns: 1fr; gap: 14px; padding: 16px; }
 }
