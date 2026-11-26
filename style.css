@@ -209,6 +209,17 @@ h2 {
   padding: 2px 9px;
 }
 
+.award {
+  font-style: normal;
+  font-size: 13px;
+  font-weight: 700;
+  color: #b42318;
+  background: #fdeceb;
+  border: 1px solid #f6c9c5;
+  border-radius: 999px;
+  padding: 1px 10px;
+}
+
 .pub-links {
   display: flex;
   flex-wrap: wrap;
