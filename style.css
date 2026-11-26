@@ -621,6 +621,12 @@ code {
   margin-right: auto;
 }
 
+/* Wide featured media (the Head Anything teaser, 1920x856): the box takes the video's own aspect at full card width, so there is no letterbox. */
+.pub-featured .pub-thumb.pub-thumb-wide {
+  aspect-ratio: 1920 / 856;
+  max-width: none;
+}
+
 /* "FEATURED" pill — used on the latest paper. */
 .badge-featured {
   font-weight: 700;

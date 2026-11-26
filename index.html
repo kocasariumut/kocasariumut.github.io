@@ -288,15 +288,67 @@
 
       <ol class="pubs">
 
-        <!-- ============== FaceAnything (FEATURED) ====================== -->
+        <!-- ============== HeadAnything (FEATURED) ====================== -->
         <li class="pub pub-featured">
+          <div class="pub-thumb pub-thumb-wide">
+            <video src="assets/headanything_teaser.mp4"
+                   autoplay muted loop playsinline preload="metadata"></video>
+          </div>
+          <div class="pub-body">
+            <div class="pub-meta">
+              <span class="badge-featured">★ Latest</span>
+              <span class="venue">arXiv 2026</span>
+            </div>
+            <h3 class="pub-title">
+              Head Anything: Correspondence-Guided Joint Generation of 3D Heads from Few Images
+            </h3>
+            <div class="pub-authors">
+              <b>Umut Kocasarı</b>,
+              <a href="https://baranowskibrt.github.io/" class="link"
+                 target="_blank" rel="noopener">Bartłomiej Baranowski</a>,
+              <a href="https://scholar.google.com/citations?user=9qqtzK4AAAAJ&hl=en"
+                 class="link" target="_blank" rel="noopener">Richard Shaw</a>,
+              <a href="https://scholar.google.com/citations?user=oLWr6EwAAAAJ&hl=en"
+                 class="link" target="_blank" rel="noopener">Eduardo Pérez-Pellitero</a>,
+              <a href="https://www.niessnerlab.org/members/matthias_niessner/profile.html"
+                 class="link" target="_blank" rel="noopener">Matthias Nießner</a>
+            </div>
+            <p class="pub-abstract">
+              Head Anything turns a handful of photos of the same person into
+              detailed 3D head meshes that stay consistent across expressions and
+              viewpoints. Each mesh aligns with its source photo and incorporates
+              details from other views, even under extreme changes in pose and
+              expression. The method fits a parametric head model to a pretrained
+              generator’s initial reconstructions to identify matching 3D points
+              across views. During denoising, each 3D token attends to those
+              matches, even as the points move when the person smiles or turns. On
+              head scans, Head Anything reduces geometric error by 32% and cross-
+              frame inconsistency by 47% compared with the strongest image-to-3D
+              baseline.
+            </p>
+            <div class="pub-links">
+              <a class="pill" href="https://kocasariumut.github.io/HeadAnything/"
+                 target="_blank" rel="noopener">Project page</a>
+              <a class="pill" href="https://arxiv.org/abs/2611.31143"
+                 target="_blank" rel="noopener">arXiv</a>
+              <a class="pill" href="https://kocasariumut.github.io/HeadAnything/static/HeadAnything.pdf"
+                 target="_blank" rel="noopener">Paper</a>
+              <a class="pill" href="https://youtu.be/EQm6y_Z0Frk"
+                 target="_blank" rel="noopener">Video</a>
+              <a class="pill" href="https://github.com/kocasariumut/HeadAnything"
+                 target="_blank" rel="noopener">Code</a>
+            </div>
+          </div>
+        </li>
+
+        <!-- ============== FaceAnything ================================ -->
+        <li class="pub">
           <div class="pub-thumb">
             <video src="assets/faceanything_teaser.mp4"
                    autoplay muted loop playsinline preload="metadata"></video>
           </div>
           <div class="pub-body">
             <div class="pub-meta">
-              <span class="badge-featured">★ Latest</span>
               <span class="venue">ECCV 2026 Oral (Spotlight)</span>
             </div>
             <h3 class="pub-title">
